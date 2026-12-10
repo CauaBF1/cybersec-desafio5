@@ -1,0 +1,198 @@
+{
+  "maquina": "x86_64",
+  "n": 10,
+  "rotas": {
+    "hal_z3": {
+      "tempos_s": [
+        0.4863213100002213,
+        0.4887785730002179,
+        0.4915915350002251,
+        0.5015392999998767,
+        0.49887698900010946,
+        0.5053965729998708,
+        0.4885215340000286,
+        0.4876519509998616,
+        0.5016631470002721,
+        0.5010095779998665
+      ],
+      "mediana_s": 0.4952342620001673,
+      "min_s": 0.4863213100002213,
+      "max_s": 0.5053965729998708,
+      "linhas_de_codigo": {
+        "rota-hal-smt/rota_hal.py": 53,
+        "rota-hal-smt/netlist_z3.py": 92
+      },
+      "linhas_total": 145
+    },
+    "yosys_amostra": {
+      "tempos_s": [
+        2.7566315389999545,
+        2.7652825730001496,
+        2.7557962710002357,
+        2.794259178000175,
+        2.759139777999735,
+        2.7630987850002384,
+        2.8341560879998724,
+        2.8016833540000334,
+        2.901650858999801,
+        2.7458995249999134
+      ],
+      "mediana_s": 2.764190679000194,
+      "min_s": 2.7458995249999134,
+      "max_s": 2.901650858999801,
+      "linhas_de_codigo": {
+        "rota-hal-smt/yosys/executar.sh": 37,
+        "rota-hal-smt/yosys/gerar_testbench.py": 25,
+        "rota-hal-smt/yosys/ler_senha_vcd.py": 6,
+        "rota-hal-smt/yosys/structs.sv": 6
+      },
+      "linhas_total": 74
+    },
+    "yosys_cegis": {
+      "tempos_s": [
+        21.68947056099978,
+        21.71733114000017,
+        21.501390849000018,
+        21.630397539000114,
+        21.66755057699993,
+        21.563252294999984,
+        21.576861284999723,
+        21.5810274129999,
+        21.481131429000015,
+        21.455073285999788
+      ],
+      "mediana_s": 21.578944348999812,
+      "min_s": 21.455073285999788,
+      "max_s": 21.71733114000017,
+      "linhas_de_codigo": {
+        "rota-yosys/solver/cegis.py": 75,
+        "rota-yosys/solver/yosys_smt.py": 68,
+        "rota-yosys/solver/celulas_da_hgl.py": 105,
+        "rota-yosys/solver/conversao.py": 22
+      },
+      "linhas_total": 270
+    }
+  },
+  "fases_hal": [
+    {
+      "importacao_hal_s": 0.009748305000357504,
+      "extracao_portas_s": 0.004654433999803587,
+      "montagem_z3_s": 0.02247472299995934,
+      "resolucao_forall_s": 0.27533500699973956,
+      "total_s": 0.31299150000040754,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.009842805000062071,
+      "extracao_portas_s": 0.0041183200000887155,
+      "montagem_z3_s": 0.02230983399977049,
+      "resolucao_forall_s": 0.27258219800023653,
+      "total_s": 0.30959865300019374,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.00963417099956132,
+      "extracao_portas_s": 0.004137266000270756,
+      "montagem_z3_s": 0.02241892200026996,
+      "resolucao_forall_s": 0.27333057499981805,
+      "total_s": 0.31029353999974774,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.009692217000065284,
+      "extracao_portas_s": 0.004070664000209945,
+      "montagem_z3_s": 0.022987277999618527,
+      "resolucao_forall_s": 0.2728822629997012,
+      "total_s": 0.3103967479996754,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.0097500549995857,
+      "extracao_portas_s": 0.004143718999785051,
+      "montagem_z3_s": 0.021865313000034803,
+      "resolucao_forall_s": 0.2708022870001514,
+      "total_s": 0.3072558819999358,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.009433134000119026,
+      "extracao_portas_s": 0.004163588999745116,
+      "montagem_z3_s": 0.02202614999987418,
+      "resolucao_forall_s": 0.2771651319999364,
+      "total_s": 0.31343821700011176,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.00964350000003833,
+      "extracao_portas_s": 0.004129922000174702,
+      "montagem_z3_s": 0.021896886999911658,
+      "resolucao_forall_s": 0.27604607600005693,
+      "total_s": 0.3124099730002854,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.009507284999926924,
+      "extracao_portas_s": 0.004078752000168606,
+      "montagem_z3_s": 0.022177036000357475,
+      "resolucao_forall_s": 0.27192667899998924,
+      "total_s": 0.30833954200033986,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.00942845400004444,
+      "extracao_portas_s": 0.004166545999851223,
+      "montagem_z3_s": 0.022167542999795842,
+      "resolucao_forall_s": 0.27485010800000964,
+      "total_s": 0.31141098899979625,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    },
+    {
+      "importacao_hal_s": 0.010633648999828438,
+      "extracao_portas_s": 0.0041155499998239975,
+      "montagem_z3_s": 0.021963091000088752,
+      "resolucao_forall_s": 0.27734350200034896,
+      "total_s": 0.3148177600000963,
+      "senhas": [
+        "756f4cb0634b",
+        "756e4c30634b"
+      ],
+      "flag": "wctf{unL0cK}"
+    }
+  ]
+}

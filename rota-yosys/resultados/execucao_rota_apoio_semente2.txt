@@ -1,0 +1,16 @@
+
+== 1. Cobertura: senha livre, 16 amostras de (a, b) ==
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Reached cover statement at /tmp/tmp.aCqspdoP6k/top.v:35.14-35.991 ($cover$/tmp/tmp.aCqspdoP6k/top.v:35$70) in step 0.
+##   0:00:00  Writing trace to VCD file: /tmp/tmp.aCqspdoP6k/cobertura.vcd
+##   0:00:00  Status: PASSED
+senha encontrada: 0x7d6a4c30634b (}jL0cK)
+
+== 2. Prova: com essa senha, c == a + b para TODO (a, b) ==
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  BMC failed!
+##   0:00:00  Assert failed in prova: /tmp/tmp.aCqspdoP6k/prova.v:4.14-4.34 ($assert$/tmp/tmp.aCqspdoP6k/prova.v:4$16)
+##   0:00:00  Status: FAILED
+exit=1
