@@ -57,6 +57,59 @@ O Dockerfile cria o diretório de configurações que o instalador do HAL 4.4.1 
 
 A execução de `./reproduzir.sh` pelo Docker na máquina de um integrante retornou `Status: PASSED` e código de saída `0`, conforme o relato da execução. O [registro de validação](evidencias/validacao.txt) também preserva a saída da verificação inicial via PRoot, com as versões observadas e os resultados dos testes de controle.
 
+## Frente 4 · Rota SMT
+
+A pasta `rota-hal-smt/` resolve o desafio com solvers SMT, sobre o ambiente da Frente 1 e a gate library da Frente 2, sem alterá-los. O circuito é um somador de 32 bits (`a`, `b`) com uma entrada extra `password` de 48 bits e 213 portas (AND, OR, XOR, XNOR, NAND, NOR). A senha correta faz a saída `c` ser igual a `a + b` para qualquer entrada.
+
+### Como executar
+
+Com a imagem da Frente 1 já construída, execute dentro de `rota-hal-smt/`:
+
+```bash
+./reproduzir.sh
+```
+
+O script monta o repositório somente leitura no contêiner, sem rede, e roda `executar.sh`. A imagem padrão é `lockdown-frente1:local` em `linux/amd64`. Em um Mac com chip Apple, `PLATAFORMA=linux/arm64 IMAGEM=lockdown-frente1:arm ./reproduzir.sh` usa uma imagem nativa construída com o mesmo Dockerfile.
+
+### Arquivos
+
+| Arquivo | Função |
+| --- | --- |
+| `desafio/synth.v` | Netlist do desafio, baixada do [blog do CloudLabs](https://blog.cloudlabs.ufscar.br/sec/wolv-ctf-2025-lockdown/). A gate library é a da Frente 2, `frente2/lockdown.hgl`. |
+| `rota_hal.py` | Importa a netlist no HAL, faz a análise estrutural e entrega as portas ao núcleo SMT. |
+| `netlist_z3.py` | Converte as portas em fórmulas Z3 e resolve `ForAll(a, b): c == a + b`. Também lê o Verilog direto, sem HAL. |
+| `yosys/` | Rota Yosys + `yosys-smtbmc` + Z3: cobertura, prova e controle negativo. |
+| `executar.sh` | Roda as duas rotas dentro da imagem. |
+
+### Rota HAL + Z3
+
+1. O HAL importa `synth.v` com `frente2/lockdown.hgl`. A `example_library.hgl` distribuída com o HAL não define NAND e não serve para esta netlist.
+2. Uma checagem estrutural confirma 213 portas e que cada bit de `password` alimenta exatamente uma porta XOR. Isso mostra onde a senha entra, mas não revela qual valor ela deve ter.
+3. As portas extraídas do HAL viram fórmulas Z3. O solver recebe `ForAll(a, b): c == a + b` e enumera todas as senhas que satisfazem a condição.
+
+O writeup do CloudLabs confere 16 pares `(a, b)` aleatórios, o que é uma amostra. Aqui a quantificação é universal.
+
+### Rota Yosys
+
+1. **Cobertura.** O Yosys gera o modelo SMT-LIB de um testbench com 16 pares `(a, b)` aleatórios (semente fixa) e uma senha livre. O `yosys-smtbmc` pede ao Z3 uma senha que alcance o `cover`, e a saída é lida do VCD.
+2. **Prova.** Com essa senha fixa e `a`, `b` livres, o `assert c == a + b` retorna `Status: PASSED`. Vale para todas as entradas.
+3. **Controle negativo.** Com o bit 0 da senha invertido, o mesmo `assert` retorna `Status: FAILED`.
+
+### Resultado
+
+Existem exatamente duas senhas válidas, que diferem nos bits 23 e 32 ao mesmo tempo:
+
+| Senha | Bytes | ASCII imprimível |
+| --- | --- | --- |
+| `0x756e4c30634b` | `unL0cK` | sim |
+| `0x756f4cb0634b` | `uoL\xb0cK` | não |
+
+A flag é `wctf{unL0cK}`, com `password[47]` como bit mais significativo. O writeup do CloudLabs não menciona a segunda senha. A rota Yosys escolhe a imprimível exigindo bytes entre `0x20` e `0x7e` na cobertura.
+
+### Evidências e limites
+
+O registro completo, com versões, saída das duas rotas e conferências adicionais, está em [evidencias/rota-hal-smt.txt](evidencias/rota-hal-smt.txt). Essa execução foi feita na imagem `linux/arm64`, com as mesmas versões de HAL 4.4.1, Yosys 0.23 e Z3 4.8.12 da Frente 1. A execução em `linux/amd64` não foi repetida. A rota Yosys foi testada antes na imagem Debian com Yosys 0.23-6 e Z3 4.8.12.
+
 ## Fontes
 
 - Desafio e rotas documentadas pelo CloudLabs. [WolvCTF 2025 — LockDown](https://blog.cloudlabs.ufscar.br/sec/wolv-ctf-2025-lockdown/)
