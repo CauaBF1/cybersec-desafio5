@@ -1,4 +1,6 @@
-# Frente 4 · Rota SMT do LockDown (HAL + Z3 e Yosys)
+# Frente 4 · Rota SMT via HAL do LockDown (HAL + Z3), com rota Yosys de apoio à Frente 5
+
+A Frente 4 é a rota HAL + Z3 (`rota_hal.py` e `netlist_z3.py`). A pasta `yosys/` é a rota Yosys, de apoio à Frente 5, que fica com a comparação das duas rotas.
 
 O desafio entrega `desafio/synth.v`, um somador de 32 bits feito só de portas básicas, com uma entrada `password` de 48 bits. O circuito só soma corretamente quando a senha está certa. A flag é `wctf{<senha em ASCII>}`, com `password[47]` como bit mais significativo. Fonte: [writeup do CloudLabs](https://blog.cloudlabs.ufscar.br/sec/wolv-ctf-2025-lockdown/), de onde vem o `synth.v`. A gate library é a da Frente 2 (`../frente2/lockdown.hgl`).
 

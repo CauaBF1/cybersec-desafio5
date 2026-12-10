@@ -1,4 +1,4 @@
-Frente 4 · Registro de validação de 10/12/2026
+Frente 4 (HAL + Z3) e rota Yosys de apoio à Frente 5 · Registro de validação de 10/12/2026
 
 Execução da rota HAL + SMT
 Os scripts de rota-hal-smt/ foram executados na imagem construída com o

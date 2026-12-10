@@ -57,9 +57,11 @@ O Dockerfile cria o diretório de configurações que o instalador do HAL 4.4.1 
 
 A execução de `./reproduzir.sh` pelo Docker na máquina de um integrante retornou `Status: PASSED` e código de saída `0`, conforme o relato da execução. O [registro de validação](evidencias/validacao.txt) também preserva a saída da verificação inicial via PRoot, com as versões observadas e os resultados dos testes de controle.
 
-## Frente 4 · Rota SMT
+## Frente 4 · Rota SMT via HAL
 
-A pasta `rota-hal-smt/` resolve o desafio com solvers SMT, sobre o ambiente da Frente 1 e a gate library da Frente 2, sem alterá-los. O circuito é um somador de 32 bits (`a`, `b`) com uma entrada extra `password` de 48 bits e 213 portas (AND, OR, XOR, XNOR, NAND, NOR). A senha correta faz a saída `c` ser igual a `a + b` para qualquer entrada.
+A Frente 4 é a rota HAL + Z3. A pasta `rota-hal-smt/` também traz uma rota Yosys (`yosys/`), que serve de apoio e ponto de partida para a Frente 5 (rota Yosys / `yosys-smtbmc` e comparação das duas rotas). A Frente 5 pode reaproveitá-la, ajustá-la ou substituí-la.
+
+A pasta resolve o desafio com solvers SMT, sobre o ambiente da Frente 1 e a gate library da Frente 2, sem alterá-los. O circuito é um somador de 32 bits (`a`, `b`) com uma entrada extra `password` de 48 bits e 213 portas (AND, OR, XOR, XNOR, NAND, NOR). A senha correta faz a saída `c` ser igual a `a + b` para qualquer entrada.
 
 ### Como executar
 
@@ -89,7 +91,9 @@ O script monta o repositório somente leitura no contêiner, sem rede, e roda `e
 
 O writeup do CloudLabs confere 16 pares `(a, b)` aleatórios, o que é uma amostra. Aqui a quantificação é universal.
 
-### Rota Yosys
+### Rota Yosys (apoio à Frente 5)
+
+Esta rota não faz parte da Frente 4. Ela confirma o resultado da rota HAL + Z3 por um caminho independente. A comparação de tempo e de esforço de modelagem entre as duas rotas ainda não foi feita.
 
 1. **Cobertura.** O Yosys gera o modelo SMT-LIB de um testbench com 16 pares `(a, b)` aleatórios (semente fixa) e uma senha livre. O `yosys-smtbmc` pede ao Z3 uma senha que alcance o `cover`, e a saída é lida do VCD.
 2. **Prova.** Com essa senha fixa e `a`, `b` livres, o `assert c == a + b` retorna `Status: PASSED`. Vale para todas as entradas.
