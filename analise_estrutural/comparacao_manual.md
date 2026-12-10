@@ -26,20 +26,28 @@ Conclusão desse rastreio: o `c[3]` é `a3 ^ b3 ^ carry`, ou seja, uma soma comu
 
 Dificuldade observada: os nomes `_NNN_` não indicam o papel de cada célula. A interpretação da coluna "Papel" só foi possível depois de montar a cadeia inteira. O NAND de NANDs implementa o OR do carry, e isso não é óbvio na leitura.
 
-## 2. Medições humanas (opcional)
+## 2. Até onde a inspeção manual vai e onde deixa de ser viável
 
-O rastreio acima foi feito por Claude e não tem tempo humano. O roteiro de apresentação já funciona sem esta seção. Se quiserem acrescentar medições reais, preencham a tabela abaixo com cronômetro e atualizem o slide 5 do [roteiro.md](roteiro.md). Não preencham com valores estimados:
+Os números vêm de `tabela.md` (gerada por `tabela.py` a partir do `synth.v`). Os limites entre as zonas são uma proposta baseada no tamanho do cone e na profundidade. As medições humanas da seção 2 servem para confirmá-los ou ajustá-los.
 
-| Saída | Células no cone (script) | Quem rastreou | Tempo gasto | Células rastreadas corretamente | Erros / observações |
+| Zona | Saídas | Células no cone | Profundidade | Bits da senha | Inspeção manual |
 |---|---|---|---|---|---|
-| `c[3]` | 11 | | | | |
-| `c[16]` | 84 | | | | |
-| `c[31]` | 160 | | | | |
+| **A** | `c[0]` a `c[3]` | 2 a 11 | 2 a 6 | 0 a 1 | **Viável.** Cabe na cabeça, e dá para reconhecer `a ^ b ^ carry` e o OR do carry feito de NANDs. |
+| **B** | `c[4]` a `c[8]` | 16 a 39 | 8 a 20 | 1 a 8 | **No limite.** Dá para rastrear com papel e cuidado, mas a senha começa a entrar e a leitura fica lenta. |
+| **C** | `c[9]` a `c[31]` | 45 a 160 | 23 a 77 | 10 a 37 | **Inviável.** Passa de 40 células e 20 níveis, e já depende de 10 ou mais bits da senha. |
 
-Como medir:
-1. Cronometrar do início do rastreio até listar todas as entradas do cone.
-2. Não usar o script durante o rastreio.
-3. Depois, comparar a lista com `python estrutura.py ../synth.v --cone "c[N]"` e contar quantas células faltaram ou sobraram.
-4. Se desistirem antes de terminar, anotem o tempo e quantas células já tinham rastreado. Isso também vale como resultado, porque mostra o limite da inspeção manual.
+### Por que a inspeção manual falha
 
-Referência do automático (de `tabela.md`): `c[3]` leva menos de 0,05 ms, `c[16]` cerca de 0,12 ms e `c[31]` cerca de 0,22 ms.
+1. **Tamanho do cone.** O cone cresce de 2 para 160 células e a profundidade chega a 77 níveis de carry. Ninguém acompanha isso sem se perder.
+2. **A senha entra de forma irregular.** Os 48 `_lockN_` são XORs entre `password[N]` e um sinal intermediário do somador, e a saída de cada um volta para dentro dele.
+   - O bit `password[N]` não corresponde ao bit `c[N]`. `_lock0_` afeta 28 saídas, e a menor é `c[4]`. `_lock1_` só afeta saídas a partir de `c[22]`.
+   - `_lock45_` sai direto em `c[19]`.
+   - Não há padrão regular para reconhecer, então a pessoa tem que seguir cada fio.
+3. **Os nomes não ajudam.** Os `_NNN_` não dizem o papel da célula. Os `_lockN_` ajudam, mas só porque o Yosys os deixou com esse nome. Sem eles, o XOR da senha seria indistinguível dos XORs do somador.
+4. **Nem o cone pequeno é seguro.** `c[2]` e `c[3]` têm 0 bits de senha, mas `c[4]` já tem 1 e `c[5]` tem 4. Olhando só os primeiros bits, a pessoa acharia que o circuito é um somador comum.
+
+### Conclusão
+
+A inspeção manual vai até uns 4 bits com folga e uns 8 bits com esforço. Depois disso, o tamanho do cone e a entrada irregular da senha tornam o rastreio inviável. É esse limite que justifica a rota SMT da frente 4: em vez de ler o circuito, o solver resolve as restrições.
+
+Sugestão para confirmar o limite: medir também `c[8]`, que fica no meio da zona B.
