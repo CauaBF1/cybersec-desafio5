@@ -55,7 +55,7 @@ O Dockerfile cria o diretório de configurações que o instalador do HAL 4.4.1 
 
 ## Evidências
 
-O [registro de validação](evidencias/validacao.txt) contém as versões observadas, a saída das duas verificações e o resultado de um controle com uma asserção incorreta. Os testes foram executados no sistema de arquivos da imagem-base Debian. A construção e a execução pelo Docker ficaram pendentes por falta de acesso ao daemon local.
+A execução de `./reproduzir.sh` pelo Docker na máquina de um integrante retornou `Status: PASSED` e código de saída `0`, conforme o relato da execução. O [registro de validação](evidencias/validacao.txt) também preserva a saída da verificação inicial via PRoot, com as versões observadas e os resultados dos testes de controle.
 
 ## Fontes
 

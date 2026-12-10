@@ -1,10 +1,14 @@
 Frente 1 · Registro de validação de 09/12/2026
 
+Confirmação posterior pelo Docker
+Um integrante relatou a execução de ./reproduzir.sh em sua máquina,
+com Status: PASSED e código de saída 0.
+
+Execução inicial via PRoot
 O HAL foi compilado e instalado no sistema de arquivos linux/amd64 da
 imagem-base Debian fixada no Dockerfile. As verificações foram executadas
 nesse sistema de arquivos com PRoot, usando as versões registradas abaixo.
-A construção e a execução como contêiner Docker ficaram pendentes porque
-esta sessão não teve acesso a /var/run/docker.sock.
+Nessa execução inicial, a sessão não teve acesso a /var/run/docker.sock.
 
 Execução de verificacao/executar.sh · código de saída 0
 
