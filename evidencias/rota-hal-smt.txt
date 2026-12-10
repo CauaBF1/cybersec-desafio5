@@ -1,0 +1,120 @@
+Frente 4 (HAL + Z3) e rota Yosys de apoio à Frente 5 · Registro de validação de 10/12/2026
+
+Execução da rota HAL + SMT
+Os scripts de rota-hal-smt/ foram executados na imagem construída com o
+Dockerfile da Frente 1, sem alterá-lo. O repositório foi montado somente leitura
+(-v repositório:/repo:ro), com --network none, --read-only e /tmp gravável.
+Comando:
+  docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,mode=1777 \
+    -v "$PWD":/repo:ro -w /repo/rota-hal-smt lockdown-frente1:arm bash executar.sh
+
+Diferença em relação à Frente 1
+Esta execução usou a imagem nativa linux/arm64 (tag lockdown-frente1:arm,
+BUILD_JOBS=2), e não linux/amd64. As versões de HAL, Yosys e Z3 são as mesmas
+fixadas no Dockerfile. A execução em amd64 não foi repetida por nós.
+
+Conferências adicionais (script avulso, rodado no mesmo contêiner)
+  - A lista de 213 portas extraída do HAL é idêntica à lida diretamente do
+    Verilog pelo parser de netlist_z3.py (tipos, pinos, sinais e nomes de instância).
+  - Cada um dos 48 bits de password alimenta exatamente 1 porta, sempre XOR.
+  - Dessas 48 XORs, 9 têm a saída ligada direto a um bit c[k] da saída global.
+  - O HAL reporta 325 redes, 112 entradas globais (a: 32, b: 32, password: 48)
+    e 32 saídas globais (c). Cada bit de a e b alimenta de 1 a 3 portas.
+  - Duas execuções seguidas de executar.sh deram o mesmo resultado.
+
+Execução de rota-hal-smt/executar.sh · código de saída 0
+
+== Versões ==
+Arquitetura aarch64
+HAL (revisão) 50b676472ea5e7a33ce6e6284bc6356f5159d40e
+v4.4.1
+Yosys 0.23 (git sha1 7ce5011c24b)
+Z3 version 4.8.12 - 64 bit
+libz3-dev 4.8.12-3.1
+python3-z3 4.8.12-3.1
+yosys 0.23-6
+z3 4.8.12-3.1
+yosys-smtbmc fornecido por yosys: /usr/bin/yosys-smtbmc
+Python 3.11.2
+
+== Saída completa ==
+
+===== Rota HAL + Z3 (ForAll) =====
+[stdout] [warning] [/tmp/hal-src/src/utilities/log.cpp:82] log channel 'core' was not registered so far, creating default channel.
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/vhdl_parser.so'...
+[stdout] [warning] [/tmp/hal-src/src/utilities/log.cpp:82] log channel 'netlist_parser' was not registered so far, creating default channel.
+[netlist_parser] [info] registered netlist parser 'Default VHDL Parser' for file type '.vhd'
+[netlist_parser] [info] registered netlist parser 'Default VHDL Parser' for file type '.vhdl'
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/python_shell.so'...
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/verilog_writer.so'...
+[stdout] [warning] [/tmp/hal-src/src/utilities/log.cpp:82] log channel 'netlist_writer' was not registered so far, creating default channel.
+[netlist_writer] [info] registered netlist writer 'Default Verilog Writer' for file extension '.v'.
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/z3_utils.so'...
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/verilog_parser.so'...
+[netlist_parser] [info] registered netlist parser 'Default Verilog Parser' for file type '.v'
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/liberty_parser.so'...
+[stdout] [warning] [/tmp/hal-src/src/utilities/log.cpp:82] log channel 'gate_library_parser' was not registered so far, creating default channel.
+[gate_library_parser] [info] registered gate library parser 'Default Liberty Parser' for file extension '.lib'.
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/hgl_writer.so'...
+[stdout] [warning] [/tmp/hal-src/src/utilities/log.cpp:82] log channel 'gate_library_writer' was not registered so far, creating default channel.
+[gate_library_writer] [info] registered gate library writer 'Default HGL Writer' for file extension '.hgl'.
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/solve_fsm.so'...
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/hgl_parser.so'...
+[gate_library_parser] [info] registered gate library parser 'Default HGL Parser' for file extension '.hgl'.
+[gate_library_parser] [info] selected gate library parser 'Default HGL Parser'.
+[gate_library_parser] [info] parsed gate library 'LOCKDOWN_GATE_LIBRARY' from file '/repo/frente2/lockdown.hgl' in 0.00 seconds.
+[netlist_parser] [info] selected parser: Default Verilog Parser
+[netlist_parser] [info] parsing '/repo/rota-hal-smt/desafio/synth.v'...
+[verilog_parser] [warning] [/tmp/hal-src/plugins/verilog_parser/src/verilog_parser.cpp:492] could not parse compiler directives.
+[netlist_parser] [info] finished parsing in 0.00 seconds.
+[netlist_parser] [info] instantiating '/repo/rota-hal-smt/desafio/synth.v' with gate library 'LOCKDOWN_GATE_LIBRARY'...
+[stdout] [warning] [/tmp/hal-src/src/utilities/log.cpp:82] log channel 'netlist' was not registered so far, creating default channel.
+[stdout] [warning] [/tmp/hal-src/src/utilities/log.cpp:82] log channel 'gate' was not registered so far, creating default channel.
+[netlist] [warning] [/tmp/hal-src/src/netlist/netlist.cpp:904] failed to load locations of 213 gates.
+[netlist_parser] [info] instantiated '/repo/rota-hal-smt/desafio/synth.v' in 0.00 seconds.
+[core] [info] unloading plugin 'hgl_parser'...
+[gate_library_parser] [info] unregistered gate library parser 'Default HGL Parser' for file extension '.hgl'.
+[core] [info] unloading plugin 'hgl_writer'...
+[gate_library_writer] [info] unregistered gate library writer 'Default HGL Writer' for file extension '.hgl'.
+[core] [info] unloading plugin 'liberty_parser'...
+[gate_library_parser] [info] unregistered gate library parser 'Default Liberty Parser' for file extension '.lib'.
+[core] [info] unloading plugin 'python_shell'...
+[core] [info] unloading plugin 'solve_fsm'...
+[core] [info] unloading plugin 'verilog_parser'...
+[netlist_parser] [info] unregistered netlist parser 'Default Verilog Parser' which was registered for file type '.v'
+[core] [info] unloading plugin 'verilog_writer'...
+[netlist_writer] [info] unregistered netlist writer 'Default Verilog Writer' for file extension '.v'.
+[core] [info] unloading plugin 'vhdl_parser'...
+[netlist_parser] [info] unregistered netlist parser 'Default VHDL Parser' which was registered for file type '.vhd'
+[netlist_parser] [info] unregistered netlist parser 'Default VHDL Parser' which was registered for file type '.vhdl'
+[core] [info] unloading plugin 'z3_utils'...
+[core] [info] unloaded all 9 plugins
+HAL importou 213 portas: {'AND': 27, 'NAND': 64, 'NOR': 3, 'OR': 8, 'XNOR': 20, 'XOR': 91}
+portas que recebem cada bit da senha: {'XOR': 48}
+2 senha(s) válida(s) para toda entrada (a, b):
+  011101010110111101001100101100000110001101001011  b'uoL\xb0cK'
+  011101010110111001001100001100000110001101001011  b'unL0cK'  <- ASCII imprimível
+flag = wctf{unL0cK}
+
+===== Rota Yosys / yosys-smtbmc / Z3 =====
+
+== 1. Cobertura: senha livre, 16 amostras de (a, b) ==
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Reached cover statement at /tmp/tmp.ZQLD97xSj5/top.v:35.14-35.991 ($cover$/tmp/tmp.ZQLD97xSj5/top.v:35$70) in step 0.
+##   0:00:00  Writing trace to VCD file: /tmp/tmp.ZQLD97xSj5/cobertura.vcd
+##   0:00:00  Status: PASSED
+senha encontrada: 0x756e4c30634b (unL0cK)
+
+== 2. Prova: com essa senha, c == a + b para TODO (a, b) ==
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Status: PASSED
+
+== 3. Controle: bit 0 da senha invertido deve FALHAR ==
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  BMC failed!
+##   0:00:00  Assert failed in prova: /tmp/tmp.ZQLD97xSj5/errada.v:4.14-4.34 ($assert$/tmp/tmp.ZQLD97xSj5/errada.v:4$16)
+##   0:00:00  Status: FAILED
+flag: wctf{unL0cK}
