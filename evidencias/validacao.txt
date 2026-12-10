@@ -1,0 +1,90 @@
+Frente 1 · Registro de validação de 09/12/2026
+
+O HAL foi compilado e instalado no sistema de arquivos linux/amd64 da
+imagem-base Debian fixada no Dockerfile. As verificações foram executadas
+nesse sistema de arquivos com PRoot, usando as versões registradas abaixo.
+A construção e a execução como contêiner Docker ficaram pendentes porque
+esta sessão não teve acesso a /var/run/docker.sock.
+
+Execução de verificacao/executar.sh · código de saída 0
+
+== Versões ==
+HAL (revisão) 50b676472ea5e7a33ce6e6284bc6356f5159d40e
+v4.4.1
+Yosys 0.23 (git sha1 7ce5011c24b)
+Z3 version 4.8.12 - 64 bit
+libz3-dev 4.8.12-3.1
+python3-z3 4.8.12-3.1
+yosys 0.23-6
+z3 4.8.12-3.1
+yosys-smtbmc fornecido por yosys: /usr/bin/yosys-smtbmc
+
+== HAL ==
+[stdout] [warning] [/hal-src/src/utilities/log.cpp:82] log channel 'core' was not registered so far, creating default channel.
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/z3_utils.so'...
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/vhdl_parser.so'...
+[stdout] [warning] [/hal-src/src/utilities/log.cpp:82] log channel 'netlist_parser' was not registered so far, creating default channel.
+[netlist_parser] [info] registered netlist parser 'Default VHDL Parser' for file type '.vhd'
+[netlist_parser] [info] registered netlist parser 'Default VHDL Parser' for file type '.vhdl'
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/verilog_writer.so'...
+[stdout] [warning] [/hal-src/src/utilities/log.cpp:82] log channel 'netlist_writer' was not registered so far, creating default channel.
+[netlist_writer] [info] registered netlist writer 'Default Verilog Writer' for file extension '.v'.
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/verilog_parser.so'...
+[netlist_parser] [info] registered netlist parser 'Default Verilog Parser' for file type '.v'
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/solve_fsm.so'...
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/python_shell.so'...
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/liberty_parser.so'...
+[stdout] [warning] [/hal-src/src/utilities/log.cpp:82] log channel 'gate_library_parser' was not registered so far, creating default channel.
+[gate_library_parser] [info] registered gate library parser 'Default Liberty Parser' for file extension '.lib'.
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/hgl_writer.so'...
+[stdout] [warning] [/hal-src/src/utilities/log.cpp:82] log channel 'gate_library_writer' was not registered so far, creating default channel.
+[gate_library_writer] [info] registered gate library writer 'Default HGL Writer' for file extension '.hgl'.
+[core] [info] loading plugin '/opt/hal/lib/hal_plugins/hgl_parser.so'...
+[gate_library_parser] [info] registered gate library parser 'Default HGL Parser' for file extension '.hgl'.
+[gate_library_parser] [info] selected gate library parser 'Default HGL Parser'.
+[gate_library_parser] [info] parsed gate library 'EXAMPLE_GATE_LIBRARY' from file '/opt/hal/share/hal/gate_libraries/example_library.hgl' in 0.00 seconds.
+[netlist_parser] [info] selected parser: Default Verilog Parser
+[netlist_parser] [info] parsing '/app/verificacao/circuito.v'...
+[netlist_parser] [info] finished parsing in 0.00 seconds.
+[netlist_parser] [info] instantiating '/app/verificacao/circuito.v' with gate library 'EXAMPLE_GATE_LIBRARY'...
+[stdout] [warning] [/hal-src/src/utilities/log.cpp:82] log channel 'gate' was not registered so far, creating default channel.
+[stdout] [warning] [/hal-src/src/utilities/log.cpp:82] log channel 'netlist' was not registered so far, creating default channel.
+[netlist] [warning] [/hal-src/src/netlist/netlist.cpp:904] failed to load locations of 1 gates.
+[netlist_parser] [info] instantiated '/app/verificacao/circuito.v' in 0.00 seconds.
+HAL importou u_xor (XOR) com example_library.hgl
+[core] [info] unloading plugin 'hgl_parser'...
+[gate_library_parser] [info] unregistered gate library parser 'Default HGL Parser' for file extension '.hgl'.
+[core] [info] unloading plugin 'hgl_writer'...
+[gate_library_writer] [info] unregistered gate library writer 'Default HGL Writer' for file extension '.hgl'.
+[core] [info] unloading plugin 'liberty_parser'...
+[gate_library_parser] [info] unregistered gate library parser 'Default Liberty Parser' for file extension '.lib'.
+[core] [info] unloading plugin 'python_shell'...
+[core] [info] unloading plugin 'solve_fsm'...
+[core] [info] unloading plugin 'verilog_parser'...
+[netlist_parser] [info] unregistered netlist parser 'Default Verilog Parser' which was registered for file type '.v'
+[core] [info] unloading plugin 'verilog_writer'...
+[netlist_writer] [info] unregistered netlist writer 'Default Verilog Writer' for file extension '.v'.
+[core] [info] unloading plugin 'vhdl_parser'...
+[netlist_parser] [info] unregistered netlist parser 'Default VHDL Parser' which was registered for file type '.vhd'
+[netlist_parser] [info] unregistered netlist parser 'Default VHDL Parser' which was registered for file type '.vhdl'
+[core] [info] unloading plugin 'z3_utils'...
+[core] [info] unloaded all 9 plugins
+Plugin z3_utils carregado e Z3 Python 4.8.12 respondeu sat
+
+== Yosys / yosys-smtbmc / Z3 ==
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Status: PASSED
+
+Controle com a asserção incorreta y == (a == b) · código de saída 1
+
+== Yosys / yosys-smtbmc / Z3 ==
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  BMC failed!
+##   0:00:00  Assert failed in propriedade: propriedade.sv:5.14-5.37 ($assert$propriedade.sv:5$8)
+##   0:00:00  Status: FAILED
+
+Controle com instância renomeada na netlist · código de saída 1
+
+Instância XOR ausente na netlist importada ([('u_xor_renomeado', 'XOR')])
